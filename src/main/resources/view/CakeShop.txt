@@ -1,0 +1,114 @@
+
+CREATE DATABASE CakeShop;
+SHOW DATABASES;
+USE CakeShop;
+
+-- 1. Customer
+CREATE TABLE Customer (
+    customerId INT AUTO_INCREMENT PRIMARY KEY,
+    customerName VARCHAR(200) NOT NULL,
+    customerAddress VARCHAR(255) NOT NULL,
+    customerPhone VARCHAR(50) NOT NULL ,
+    customerEmail VARCHAR(100) NOT NULL
+);
+
+-- 2. Employee
+CREATE TABLE Employee (
+    employeeId INT AUTO_INCREMENT PRIMARY KEY,
+    employeeName VARCHAR(200) NOT NULL
+);
+
+-- 3. UserAccount
+CREATE TABLE UserAccount (
+    userId INT AUTO_INCREMENT PRIMARY KEY,
+    userName VARCHAR(100) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+-- 4. Item
+CREATE TABLE Item (
+    itemId INT AUTO_INCREMENT PRIMARY KEY,
+    itemName VARCHAR(200) NOT NULL,
+    price DECIMAL(10,2),
+    qty INT
+
+);
+
+
+
+-- 6. Supplier
+CREATE TABLE Supplier (
+    supplierId INT AUTO_INCREMENT PRIMARY KEY,
+    supplierName VARCHAR(200),
+    supplierAddress VARCHAR(255)
+);
+
+-- 7. Supplier Item (Many-to-Many)
+CREATE TABLE Supplier_Item (
+    supplierId INT NOT NULL,
+    itemId INT NOT NULL,
+    PRIMARY KEY (supplierId, itemId),
+    FOREIGN KEY (supplierId) REFERENCES Supplier(supplierId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (itemId) REFERENCES Item(itemId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+-- 8. Delivery (must be before Orders)
+CREATE TABLE Delivery (
+    deliverId INT  PRIMARY KEY,
+    destination VARCHAR(255),
+    payment VARCHAR(100)
+);
+
+-- 9. Orders
+CREATE TABLE Orders (
+    orderId INT AUTO_INCREMENT PRIMARY KEY,
+    customerId INT NOT NULL,
+    employeeId INT,
+    deliverId INT,
+    orderDate DATE,
+    amount DECIMAL(10,2),
+    FOREIGN KEY (customerId) REFERENCES Customer(customerId)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (employeeId) REFERENCES Employee(employeeId)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    FOREIGN KEY (deliverId) REFERENCES Delivery(deliverId)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+
+
+
+-- 10. Order Items
+CREATE TABLE Order_Item (
+    orderId INT NOT NULL,
+    itemId INT NOT NULL,
+    name VARCHAR (200) NOT NULL,
+    qty INT NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    quty DECIMAL(10,2),
+    PRIMARY KEY (orderId, itemId),
+    FOREIGN KEY (orderId) REFERENCES Orders(orderId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    FOREIGN KEY (itemId) REFERENCES Item(itemId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+CREATE TABLE Payment (
+    paymentId INT AUTO_INCREMENT PRIMARY KEY,
+    orderId INT NOT NULL,
+    date DATE NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    method VARCHAR(50),
+    FOREIGN KEY (orderId) REFERENCES Orders(orderId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
+);
+
+
+

@@ -1,0 +1,102 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="SalesSummary" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e81585da-9fa0-4b45-ba6f-a0ffcc4c8661">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="CakeShop"/>
+	<query language="SQL"><![CDATA[SELECT name, SUM(qty) AS total_qty, price, SUM(total) AS total_revenue
+        FROM Order_Item
+        WHERE orderId IN (SELECT orderId FROM Orders WHERE orderDate = CURDATE())
+        GROUP BY name, price]]></query>
+	<field name="name" class="java.lang.String"/>
+	<field name="total_qty" class="java.lang.Integer"/>
+	<field name="price" class="java.math.BigDecimal"/>
+	<field name="total_revenue" class="java.math.BigDecimal"/>
+	<variable name="grand_total" calculation="Sum" class="java.math.BigDecimal"/>
+	<variable name="total_qty" calculation="Sum" class="java.math.BigDecimal"/>
+	<variable name="total_revenue1" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{total_revenue}]]></expression>
+	</variable>
+	<variable name="total_revenue2" resetType="Page" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{total_revenue}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="93" splitType="Stretch">
+		<element kind="rectangle" uuid="44e8b003-b721-4253-8c9c-bd9c13caf534" x="0" y="0" width="555" height="80" forecolor="#F59FAD" backcolor="#F5A6B4">
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="bd47dc6e-b9a4-4c35-a20f-ecebc02fccdf" x="0" y="15" width="555" height="30" fontName="DejaVu Sans" fontSize="24.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[Dream's Cake Shop]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="91e11af6-f1f4-410a-b4b3-b437e79e0e1f" x="0" y="45" width="555" height="20" forecolor="#363333" fontSize="14.0" hTextAlign="Center">
+			<text><![CDATA[Daily Sales Summary Report]]></text>
+			<property name="com.jaspersoft.studio.unit.x" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch"/>
+	<columnHeader height="89" splitType="Stretch">
+		<element kind="staticText" uuid="5d9b03c4-a6c3-41b8-ae4e-f84b47a72190" x="0" y="0" width="180" height="30" backcolor="#F0F0F0" fontSize="12.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[ Item Name]]></text>
+			<box>
+				<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="24fca551-06ab-4623-a3eb-7c877cb70f2c" x="180" y="0" width="100" height="30" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Unit Price]]></text>
+			<box>
+				<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="6f43c748-b089-415f-b6a5-c3e1aa3eb481" x="280" y="0" width="100" height="30" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Total Qty]]></text>
+			<box>
+				<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+			</box>
+		</element>
+		<element kind="staticText" uuid="f646819f-2a45-4a3e-9c81-556220706868" x="380" y="0" width="175" height="30" fontSize="12.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Revenue (Rs.) ]]></text>
+			<box>
+				<pen lineWidth="0.5" lineColor="#CCCCCC"/>
+			</box>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="36" splitType="Stretch">
+			<element kind="textField" uuid="f80f4d4c-094e-4d4f-9811-ba1069d51a07" x="0" y="2" width="180" height="27" vTextAlign="Middle">
+				<expression><![CDATA[$F{name}]]></expression>
+			</element>
+			<element kind="textField" uuid="a8011be5-96ad-4174-9a49-f863ed7e413f" x="305" y="3" width="100" height="30">
+				<expression><![CDATA[$F{total_qty}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3f04a44a-12f4-4f1b-bb94-857b21850ac0"/>
+			</element>
+			<element kind="textField" uuid="b22fd7bd-dd3d-4a47-a546-b85d53e9725c" x="199" y="3" width="81" height="30">
+				<expression><![CDATA[$F{price}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="adcc14a9-4933-4b7d-8921-442d2c92d79e"/>
+			</element>
+			<element kind="textField" uuid="a864910a-149b-4631-a707-38c081bf2563" x="458" y="2" width="100" height="30">
+				<expression><![CDATA[$F{total_revenue}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="86966607-133c-4a98-b984-bed81ba5a1c7"/>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="81" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch">
+		<element kind="staticText" uuid="f8512670-d721-4967-aef3-0a5bb1725127" x="0" y="6" width="100" height="30" fontSize="22.0">
+			<text><![CDATA[Total]]></text>
+		</element>
+		<element kind="textField" uuid="fb34d16f-4fcf-4012-9d01-6f505cc01b31" x="457" y="7" width="100" height="30" forecolor="#FC0E0A" backcolor="#F77674">
+			<expression><![CDATA[$V{total_revenue2}]]></expression>
+			<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+		</element>
+	</summary>
+</jasperReport>

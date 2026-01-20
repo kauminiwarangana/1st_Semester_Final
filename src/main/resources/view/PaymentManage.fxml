@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="Payment" prefHeight="768.0" prefWidth="1366.0" style="-fx-background-color: #fce4ec;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.cakeshoppro.Controller.PaymentManageController">
+    <children>
+        <ImageView fitHeight="768.0" fitWidth="1366.0" opacity="0.25" pickOnBounds="true" preserveRatio="false">
+            <image>
+                <Image url="@../image/strawberry-cake-with-fresh-berries-and-pink-frosting-perfect-for-dessert-menus-baking-blogs-or-foodie-prints-photo.jpg" />
+            </image>
+        </ImageView>
+
+        <Pane prefHeight="100.0" prefWidth="1366.0" style="-fx-background-color: #da526f;">
+            <children>
+                <Button layoutX="40.0" layoutY="30.0" mnemonicParsing="false" onAction="#goBack" prefHeight="40.0" prefWidth="110.0" style="-fx-background-color: rgba(255, 255, 255, 0.2); -fx-border-color: white; -fx-border-radius: 10; -fx-background-radius: 10; -fx-cursor: hand;" text="←  Back" textFill="WHITE">
+                    <font><Font name="System Bold" size="14.0" /></font>
+                </Button>
+                <Label layoutX="480.0" layoutY="25.0" text="Payment Transactions" textFill="WHITE">
+                    <font><Font name="System Bold" size="36.0" /></font>
+                    <effect><DropShadow color="#00000044" radius="5.0" /></effect>
+                </Label>
+            </children>
+        </Pane>
+
+        <HBox layoutX="50.0" layoutY="140.0" prefHeight="580.0" prefWidth="1266.0" spacing="30.0">
+            <children>
+
+                <VBox prefHeight="506.0" prefWidth="431.0" spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 25; -fx-padding: 30;">
+                    <effect><DropShadow color="#00000015" radius="20.0" /></effect>
+                    <children>
+                        <Label text="Transaction Details" textFill="#860826">
+                            <font><Font name="System Bold" size="22.0" /></font>
+                        </Label>
+
+                        <VBox prefHeight="345.0" prefWidth="367.0" spacing="15.0">
+                            <children>
+                                <HBox spacing="15.0">
+                                    <children>
+                                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                            <Label text="Payment ID" textFill="#777777"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                            <TextField fx:id="idField" onKeyPressed="#handleSearchPayment" prefHeight="45.0" style="-fx-background-radius: 10; -fx-background-color: #f9f9f9; -fx-border-color: #eeeeee; -fx-border-radius: 10;" />
+                                        </VBox>
+                                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                            <Label text="Order ID" textFill="#777777"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                            <TextField fx:id="orderID" prefHeight="45.0" style="-fx-background-radius: 10; -fx-background-color: #f9f9f9; -fx-border-color: #eeeeee; -fx-border-radius: 10;" />
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <VBox spacing="5.0">
+                                    <Label text="Customer Name" textFill="#777777"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                    <TextField fx:id="nameField" prefHeight="45.0" style="-fx-background-radius: 10; -fx-background-color: #f9f9f9; -fx-border-color: #eeeeee; -fx-border-radius: 10;" />
+                                </VBox>
+
+                                <VBox spacing="5.0">
+                                    <Label text="Payment Method" textFill="#777777"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                    <TextField fx:id="methodField" prefHeight="45.0" promptText="Cash / Card / Online" style="-fx-background-radius: 10; -fx-background-color: #f9f9f9; -fx-border-color: #eeeeee; -fx-border-radius: 10;" />
+                                </VBox>
+
+                                <VBox spacing="5.0">
+                                    <Label text="Amount (Rs.)" textFill="#777777"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                    <TextField fx:id="priceField" prefHeight="45.0" style="-fx-background-radius: 10; -fx-background-color: #fff5f8; -fx-border-color: #da526f; -fx-border-radius: 10; -fx-text-fill: #da526f; -fx-font-weight: bold; -fx-font-size: 18;" />
+                                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                        <Label text="Date" textFill="#777777"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                        <TextField fx:id="dateField" prefHeight="45.0" promptText="YYYY-MM-DD" style="-fx-background-radius: 10; -fx-background-color: #f9f9f9; -fx-border-color: #eeeeee; -fx-border-radius: 10;" />
+                                    </VBox>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <VBox prefHeight="382.0" prefWidth="403.0" spacing="15.0" style="-fx-padding: 20 0 0 0;">
+                            <children>
+                                <Button fx:id="Save" onAction="#btnSave" prefHeight="55.0" prefWidth="360.0" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-background-radius: 15; -fx-font-weight: bold; -fx-font-size: 16; -fx-cursor: hand;" text="Confirm Payment ✅">
+                                    <effect><DropShadow color="#2ecc7144" radius="10.0" /></effect>
+                                </Button>
+
+                                <HBox spacing="15.0">
+                                    <children>
+                                        <Button fx:id="Update" onAction="#btnUpdate" prefHeight="45.0" prefWidth="172.5" style="-fx-background-color: transparent; -fx-border-color: #3498db; -fx-border-radius: 12; -fx-text-fill: #3498db; -fx-font-weight: bold; -fx-cursor: hand;" text="Edit Details" />
+                                        <Button fx:id="Reset" onAction="#btnReset" prefHeight="45.0" prefWidth="172.5" style="-fx-background-color: #f1f2f6; -fx-background-radius: 12; -fx-text-fill: #555555; -fx-font-weight: bold; -fx-cursor: hand;" text="Reset Fields" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+
+                <VBox prefWidth="816.0" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 25; -fx-padding: 25;" HBox.hgrow="ALWAYS">
+                    <effect><DropShadow color="#00000015" radius="20.0" /></effect>
+                    <children>
+                        <HBox alignment="CENTER_LEFT">
+                            <children>
+                                <Label text="Transaction History" textFill="#555555"><font><Font name="System Bold" size="20.0" /></font></Label>
+                                <Pane HBox.hgrow="ALWAYS" />
+                                <TextField fx:id="searchField" onKeyPressed="#handleSearchPayment" prefHeight="35.0" prefWidth="300.0" promptText="🔍 Search transactions..." style="-fx-background-radius: 20; -fx-background-color: #f5f5f5; -fx-border-color: #e0e0e0; -fx-border-radius: 20; -fx-padding: 0 15 0 15;" />
+                            </children>
+                        </HBox>
+                        <TableView fx:id="tblPyment" onMouseClicked="#onClickTable" prefHeight="480.0" style="-fx-background-color: transparent;">
+                            <columns>
+                                <TableColumn fx:id="colPaymentId" prefWidth="90.0" text="Pay ID" />
+                                <TableColumn fx:id="colOrderId" prefWidth="90.0" text="Order ID" />
+                                <TableColumn fx:id="colCustName" prefWidth="200.0" text="Customer" />
+                                <TableColumn fx:id="colMethod" prefWidth="120.0" text="Method" />
+                                <TableColumn fx:id="colAmount" prefWidth="140.0" text="Amount (Rs)" />
+                                <TableColumn fx:id="colDate" prefWidth="130.0" text="Date" />
+                            </columns>
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

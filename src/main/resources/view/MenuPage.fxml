@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="950.0" style="-fx-background-color: pink;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.cakeshoppro.Controller.MenuController">
+    <children>
+        <VBox prefHeight="650.0" prefWidth="240.0" style="-fx-background-color: linear-gradient(to bottom, #FF85A2, #FF4D6D); -fx-background-radius: 0 40 40 0;">
+            <children>
+                <VBox alignment="CENTER" prefHeight="180.0" spacing="10.0">
+                    <children>
+                        <StackPane prefHeight="80.0" prefWidth="80.0" style="-fx-background-color: rgba(255, 255, 255, 0.2); -fx-background-radius: 20;">
+                            <children>
+                                <ImageView fitHeight="70.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+                                    <image>
+                                        <Image url="@../image/302191164_514920787300161_209041133926700172_n.jpg" />
+                                    </image>
+                                </ImageView>
+                            </children>
+                        </StackPane>
+                        <Label text="The Cake Story" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold Italic" size="22.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+                <VBox spacing="10.0">
+                    <children>
+                        <Button alignment="BASELINE_LEFT" onAction="#btnDash" prefHeight="50.0" prefWidth="220.0" style="-fx-background-color: rgba(255,255,255,0.3); -fx-text-fill: white; -fx-background-radius: 0 30 30 0; -fx-cursor: hand;" text="    🏠   Dashboard">
+                            <font> <Font name="System Bold" size="15.0" /> </font>
+                        </Button>
+                        <Button alignment="BASELINE_LEFT" onAction="#btnOrder" prefHeight="50.0" prefWidth="220.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-background-radius: 0 30 30 0; -fx-cursor: hand;" text="    📍       Orders">
+                            <font> <Font size="15.0" /> </font>
+                        </Button>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+        <VBox layoutX="240.0" prefHeight="650.0" prefWidth="710.0" spacing="5.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="710.0">
+                    <padding> <Insets left="30.0" /> </padding>
+                    <children>
+                        <VBox alignment="CENTER_LEFT">
+                            <children>
+                                <Label text="Delicious Experience" textFill="#FF4D6D">
+                                    <font> <Font name="System Bold" size="13.0" /> </font>
+                                </Label>
+                                <Label text="Explore Our Menu" textFill="#333333">
+                                    <font> <Font name="System Bold" size="28.0" /> </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <ScrollPane fitToWidth="true" prefHeight="540.0" prefWidth="710.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+                    <content>
+                        <FlowPane hgap="20.0" prefWidth="680.0" vgap="20.0">
+                            <padding>
+                                <Insets bottom="20.0" left="30.0" right="20.0" top="10.0" />
+                            </padding>
+                            <children>
+
+                                <HBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 15, 0, 0, 8);">
+                                    <children>
+                                        <StackPane prefHeight="90.0" prefWidth="90.0" style="-fx-background-color: #FFF0F3; -fx-background-radius: 20;">
+                                            <HBox.margin> <Insets left="10.0" /> </HBox.margin>
+                                            <children>
+                                                <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image> <Image url="@../image/download (10).png" /> </image>
+                                                </ImageView>
+                                            </children>
+                                        </StackPane>
+                                        <VBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <padding> <Insets left="15.0" /> </padding>
+                                            <children>
+                                                <Label text="Red Velvet" textFill="#333333"> <font> <Font name="System Bold" size="16.0" /> </font> </Label>
+                                                <Label text="Premium cream cheese" textFill="#777777" wrapText="true"> <font> <Font size="11.0" /> </font> </Label>
+                                                <Label text="Rs. 4,500.00" textFill="#FF4D6D"> <font> <Font name="System Bold" size="16.0" /> </font> </Label>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <HBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 15, 0, 0, 8);">
+                                    <children>
+                                        <StackPane prefHeight="90.0" prefWidth="90.0" style="-fx-background-color: #F3E5F5; -fx-background-radius: 20;">
+                                            <HBox.margin> <Insets left="10.0" /> </HBox.margin>
+                                            <children>
+                                                <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image> <Image url="@../image/a-cream-cake-with-white-icing-decorated-with-strawberries-illustration-on-a-white-background-vector.jpg" /> </image>
+                                                </ImageView>
+                                            </children>
+                                        </StackPane>
+                                        <VBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <padding> <Insets left="15.0" /> </padding>
+                                            <children>
+                                                <Label text="Double Choco" textFill="#333333"> <font> <Font name="System Bold" size="16.0" /> </font> </Label>
+                                                <Label text="Belgian chocolate" textFill="#777777" wrapText="true"> <font> <Font size="11.0" /> </font> </Label>
+                                                <Label text="Rs. 5,200.00" textFill="#FF4D6D"> <font> <Font name="System Bold" size="16.0" /> </font> </Label>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <HBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 15, 0, 0, 8);">
+                                    <children>
+                                        <StackPane prefHeight="90.0" prefWidth="90.0" style="-fx-background-color: #FFF0F3; -fx-background-radius: 20;">
+                                            <HBox.margin> <Insets left="10.0" /> </HBox.margin>
+                                            <children>
+                                                <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image> <Image url="@../image/images (2).jpeg" /> </image>
+                                                </ImageView>
+                                            </children>
+                                        </StackPane>
+                                        <VBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <padding> <Insets left="15.0" /> </padding>
+                                            <children>
+                                                <Label text="Lava Cake" textFill="#333333"> <font> <Font name="System Bold" size="16.0" /> </font> </Label>
+                                                <Label text="Dark chocolate lava" textFill="#777777" wrapText="true"> <font> <Font size="11.0" /> </font> </Label>
+                                                <Label text="Rs. 400.00" textFill="#FF4D6D"> <font> <Font name="System Bold" size="16.0" /> </font> </Label>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                                <HBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 15, 0, 0, 8);">
+                                    <children>
+                                        <StackPane prefHeight="90.0" prefWidth="90.0" style="-fx-background-color: #FFF0F3; -fx-background-radius: 20;">
+                                            <HBox.margin> <Insets left="10.0" /> </HBox.margin>
+                                            <children>
+                                                <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                                                    <image> <Image url="@../image/coffeeandwalnutcake_87248_16x9.jpg" /> </image>
+                                                </ImageView>
+                                            </children>
+                                        </StackPane>
+                                        <VBox alignment="CENTER_LEFT" spacing="5.0">
+                                            <padding> <Insets left="15.0" /> </padding>
+                                            <children>
+                                                <Label text="Coffee Cake" textFill="#333333"> <font> <Font name="System Bold" size="16.0" /> </font> </Label>
+                                                <Label text="Coffee cream sponge" textFill="#777777" wrapText="true"> <font> <Font size="11.0" /> </font> </Label>
+                                                <Label text="Rs. 1,800.00" textFill="#FF4D6D"> <font> <Font name="System Bold" size="16.0" /> </font> </Label>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+
+                            </children>
+                        </FlowPane>
+                    </content>
+                </ScrollPane>
+            <ScrollPane fitToWidth="true" prefHeight="540.0" prefWidth="710.0" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-color: transparent;">
+               <content>
+                  <FlowPane hgap="20.0" prefWidth="680.0" vgap="20.0">
+                     <padding>
+                        <Insets bottom="20.0" left="30.0" right="20.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <HBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 15, 0, 0, 8);">
+                           <children>
+                              <StackPane prefHeight="90.0" prefWidth="90.0" style="-fx-background-color: #FFF0F3; -fx-background-radius: 20;">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                                 <children>
+                                    <ImageView fitHeight="121.0" fitWidth="75.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../image/images (5).jpeg" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </StackPane>
+                              <VBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <padding>
+                                    <Insets left="15.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Milkshake" textFill="#333333">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Stawberry" textFill="#777777" wrapText="true">
+                                       <font>
+                                          <Font size="11.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Rs. 400.00" textFill="#FF4D6D">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 15, 0, 0, 8);">
+                           <children>
+                              <StackPane prefHeight="90.0" prefWidth="90.0" style="-fx-background-color: #F3E5F5; -fx-background-radius: 20;">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                                 <children>
+                                    <ImageView fitHeight="93.0" fitWidth="62.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../image/images (4).jpeg" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </StackPane>
+                              <VBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <padding>
+                                    <Insets left="15.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Brownies" textFill="#333333">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Belgian chocolate" textFill="#777777" wrapText="true">
+                                       <font>
+                                          <Font size="11.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Rs. 250.00" textFill="#FF4D6D">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 15, 0, 0, 8);">
+                           <children>
+                              <StackPane prefHeight="90.0" prefWidth="90.0" style="-fx-background-color: #FFF0F3; -fx-background-radius: 20;">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                                 <children>
+                                    <ImageView fitHeight="109.0" fitWidth="66.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../image/images (6).jpeg" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </StackPane>
+                              <VBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <padding>
+                                    <Insets left="15.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Banana Cake" textFill="#333333">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="With banana" textFill="#777777" wrapText="true">
+                                       <font>
+                                          <Font size="11.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Rs. 1500.00" textFill="#FF4D6D">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" prefHeight="120.0" prefWidth="310.0" style="-fx-background-color: white; -fx-background-radius: 25; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 15, 0, 0, 8);">
+                           <children>
+                              <StackPane prefHeight="90.0" prefWidth="90.0" style="-fx-background-color: #FFF0F3; -fx-background-radius: 20;">
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                                 <children>
+                                    <ImageView fitHeight="69.0" fitWidth="114.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../image/20250904-SEA-WhiteChocolateCheesecake-LorenaMasso-HERO-206c88529afb4abbb2ca8f114b1d0f2b.jpg" />
+                                       </image>
+                                    </ImageView>
+                                 </children>
+                              </StackPane>
+                              <VBox alignment="CENTER_LEFT" spacing="5.0">
+                                 <padding>
+                                    <Insets left="15.0" />
+                                 </padding>
+                                 <children>
+                                    <Label text="Cheese Cake" textFill="#333333">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Coffee cream sponge" textFill="#777777" wrapText="true">
+                                       <font>
+                                          <Font size="11.0" />
+                                       </font>
+                                    </Label>
+                                    <Label text="Rs. 1,500.00" textFill="#FF4D6D">
+                                       <font>
+                                          <Font name="System Bold" size="16.0" />
+                                       </font>
+                                    </Label>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </FlowPane>
+               </content>
+            </ScrollPane>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

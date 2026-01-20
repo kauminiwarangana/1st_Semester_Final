@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="Order" prefHeight="768.0" prefWidth="1366.0" style="-fx-background-color: #fce4ec;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.cakeshoppro.Controller.OrderManagementController">
+    <children>
+        <Pane prefHeight="220.0" prefWidth="1366.0" style="-fx-background-color: #da526f;">
+            <children>
+                <Button layoutX="30.0" layoutY="30.0" mnemonicParsing="false" onAction="#goBack" prefHeight="40.0" prefWidth="110.0" style="-fx-background-color: rgba(255, 255, 255, 0.2); -fx-background-radius: 10; -fx-border-color: white; -fx-border-radius: 10; -fx-cursor: hand;" text="←  Back" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Button>
+
+                <Label layoutX="160.0" layoutY="40.0" text="🍰 Order Management System" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="36.0" />
+                    </font>
+                    <effect>
+                        <DropShadow color="#00000066" radius="5.0" />
+                    </effect>
+                </Label>
+                <Label fx:id="orderDate" layoutX="165.0" layoutY="90.0" text="Saturday, 17 December 2025" textFill="#fce4ec">
+                    <font>
+                        <Font name="System Italic" size="18.0" />
+                    </font>
+                </Label>
+            </children>
+        </Pane>
+
+        <VBox layoutX="50.0" layoutY="140.0" prefHeight="580.0" prefWidth="1274.0" spacing="20.0">
+            <children>
+                <HBox spacing="20.0">
+                    <children>
+                        <GridPane hgap="20.0" prefHeight="90.0" prefWidth="1256.0" style="-fx-background-color: pink; -fx-background-radius: 20; -fx-padding: 20;">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints minHeight="10.0" prefHeight="40.0" vgrow="SOMETIMES" />
+                            </rowConstraints>
+                            <children>
+                                <VBox spacing="5.0">
+                                    <Label text="Order ID" textFill="#870f28"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                    <Label fx:id="lblOrderId" text="ORD-2025-001" textFill="#2d3436"><font><Font name="System Bold" size="20.0" /></font></Label>
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="1">
+                                    <Label text="Customer Details" textFill="#880e4f"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                    <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                        <ComboBox fx:id="cmbCustomerId" onAction="#cmbCustomerOnAction" prefWidth="150.0" promptText="Select ID" style="-fx-background-radius: 10;" />
+                                        <Label fx:id="lblCustomerName" text="Walking Customer" textFill="#636e72"><font><Font name="System Bold" size="14.0" /></font></Label>
+                                    </HBox>
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="2">
+                                    <Label text="Payment Method" textFill="#880e4f"><font><Font name="System Bold" size="13.0" /></font></Label>
+                                    <ComboBox fx:id="paymentMethodCombo" prefWidth="200.0" promptText="Choose Method" style="-fx-background-radius: 10;" />
+                                </VBox>
+                            </children>
+                            <effect><DropShadow color="#00000015" radius="15.0" /></effect>
+                        </GridPane>
+                    </children>
+                </HBox>
+
+                <HBox alignment="BOTTOM_CENTER" prefHeight="69.0" prefWidth="1261.0" spacing="15.0" style="-fx-background-color: pink; -fx-background-radius: 20; -fx-padding: 20;">
+                    <children>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Select Item" textFill="#880e4f"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            <ComboBox fx:id="cmbItemId" onAction="#cmbItemOnAction" prefWidth="200.0" style="-fx-background-radius: 10;" />
+                        </VBox>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Item Name" textFill="#880e4f"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            <Label fx:id="lblItemName" text="Delicious Chocolate Cake" textFill="#2d3436"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <Label text="Unit Price" textFill="#880e4f"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            <Label fx:id="lblItemPrice" text="Rs. 0.00" textFill="#d81b60"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <Label text="In Stock" textFill="#880e4f"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            <Label fx:id="lblItemQty" text="0" textFill="#2d3436"><font><Font name="System Bold" size="16.0" /></font></Label>
+                        </VBox>
+                        <VBox spacing="5.0">
+                            <Label text="Quantity" textFill="#880e4f"><font><Font name="System Bold" size="13.0" /></font></Label>
+                            <TextField fx:id="txtAddToCartQty" prefWidth="80.0" style="-fx-background-radius: 10;" />
+                        </VBox>
+                        <Button onAction="#btnAddToCartOnAction" prefHeight="45.0" prefWidth="160.0" style="-fx-background-color: #d81b60; -fx-text-fill: white; -fx-background-radius: 15; -fx-font-weight: bold; -fx-cursor: hand;" text="Add to Cart 🛒">
+                            <effect><DropShadow color="#d81b6044" radius="10.0" /></effect>
+                        </Button>
+                    </children>
+                    <effect><DropShadow color="#00000015" radius="15.0" /></effect>
+                </HBox>
+
+                <TableView fx:id="tblCart" prefHeight="181.0" prefWidth="1275.0" style="-fx-background-radius: 20; -fx-border-radius: 20; -fx-background-color: white;">
+                    <columns>
+                        <TableColumn fx:id="colItemId" prefWidth="120.0" text="Item ID" />
+                        <TableColumn fx:id="colName" prefWidth="450.0" text="Product Name" />
+                        <TableColumn fx:id="colQuantity" prefWidth="120.0" text="Qty" />
+                        <TableColumn fx:id="colPrice" prefWidth="200.0" text="Price (Rs.)" />
+                        <TableColumn fx:id="colTotal" prefWidth="250.0" text="Total (Rs.)" />
+                    </columns>
+                    <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                    <effect><DropShadow color="#00000015" radius="15.0" /></effect>
+                </TableView>
+
+                <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="1266.0" spacing="30.0" style="-fx-background-color: pink; -fx-background-radius: 20; -fx-padding: 15;">
+                    <children>
+                        <VBox alignment="CENTER_LEFT">
+                            <children>
+                                <Label text="NET TOTAL AMOUNT" textFill="#636e72"><font><Font name="System Bold" size="14.0" /></font></Label>
+                                <Label fx:id="lblTotalValue" text="Rs. 0.00" textFill="#d81b60"><font><Font name="System Bold" size="36.0" /></font></Label>
+                            </children>
+                        </VBox>
+                        <Pane HBox.hgrow="ALWAYS" />
+                        <Button fx:id="ButtonReset" onAction="#btnReset" prefHeight="55.0" prefWidth="130.0" style="-fx-background-color: #fce4ec; -fx-border-color: #d81b60; -fx-border-radius: 15; -fx-background-radius: 15; -fx-text-fill: #d81b60; -fx-font-weight: bold;" text="Reset 🔄" />
+                        <Button fx:id="ButtonPlaceOrder" onAction="#btnPlaceOrder" prefHeight="55.0" prefWidth="220.0" style="-fx-background-color: linear-gradient(to right, #d81b60, #ad1457); -fx-text-fill: white; -fx-background-radius: 15; -fx-font-weight: bold; -fx-font-size: 16;" text="PLACE ORDER NOW ✅">
+                            <effect><DropShadow color="#ad145766" radius="15.0" /></effect>
+                        </Button>
+                    </children>
+                    <effect><DropShadow color="#00000015" radius="15.0" /></effect>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
